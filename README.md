@@ -43,12 +43,6 @@ Entender cómo funciona Spring Security por dentro
   * `/public/**`
   * protege `/api/**`
 
-### 💡 Clave de entrevista:
-
-Debes poder explicar:
-
-> "Spring Security funciona como una cadena de filtros (Filter Chain)"
- 
  
  
 ----
@@ -75,15 +69,7 @@ Control total sobre autenticación
   * Authentication
   * Principal
   * GrantedAuthority
-
-
-
-
-
-
-
-
-
+ 
 
 ----
 ## Día 3 — JWT  
@@ -111,15 +97,7 @@ NO uses librerías mágicas sin entender
 
 * Stateless auth
 * Por qué no usar sesiones
-
-
-
-
-
-
-
-
-
+ 
 
 ----
 ##  Día 4 — Refresh Token + manejo real
