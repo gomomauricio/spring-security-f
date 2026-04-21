@@ -47,7 +47,7 @@ public class LoginController
 	{
 		// El manager utiliza internamente tu UserDetailsService y BCrypt
         try {
-        	log.info(" --> " + loginRequest.getEmail() + " --> " + loginRequest.getPassword() );
+//        	log.info(" --> " + loginRequest.getEmail() + " --> " + loginRequest.getPassword() );
         	
         	// 1. Autenticar las credenciales
         	Authentication auth = authManager.authenticate( 
@@ -57,13 +57,16 @@ public class LoginController
         			)
         			);
         	
+        	// Generamos AMBOS tokens
         	// 2. Si es exitoso, cargar el usuario y generar token
             final UserDetails userDetails = userDetailsService.loadUserByUsername(auth.getName());
             final String jwt = jwtUtils.generateToken(userDetails);
+            final String refreshToken = jwtUtils.generateRefreshToken(userDetails);
 
             // 3. Devolver el token en un mapa o DTO
             Map<String, String> response = new HashMap<>();
             response.put("token", jwt);
+            response.put("refreshToken", refreshToken);
             return ResponseEntity.ok(response);
         	
         	 
@@ -72,5 +75,50 @@ public class LoginController
             return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body("Credenciales inválidas");
         }
 	}
-
+	
+	
+	
+	
+	@PostMapping("/refresh-token")
+	public ResponseEntity<?> refreshToken(@RequestBody Map<String, String> request) 
+{
+	String refreshToken = request.get("refreshToken");
+	
+	if( refreshToken != null )
+	{
+		try {
+		String username = jwtUtils.extractUsername(refreshToken);
+		UserDetails userDetails = userDetailsService.loadUserByUsername(username);
+		
+		if(jwtUtils.isTokenValid(refreshToken, userDetails))
+		{
+			// Generamos un nuevo Access Token (el refresh sigue siendo el mismo o puedes rotarlo)
+			String newAccessToken = jwtUtils.generateToken(userDetails);
+			
+			Map<String, String> response = new HashMap<>();
+            response.put("accessToken", newAccessToken);
+            response.put("refreshToken", refreshToken); // Opcional: rotar también el refresh
+            
+            return ResponseEntity.ok(response);
+		}
+		} catch (Exception e) {
+            return ResponseEntity.status(HttpStatus.FORBIDDEN).body("Refresh Token inválido o expirado");
+        }
+    }
+    return ResponseEntity.status(HttpStatus.BAD_REQUEST).body("Token requerido");
+		
+		
+		
+	}
+	
+	
+	
 }
+	
+	
+	
+	
+	
+	
+	
+ 

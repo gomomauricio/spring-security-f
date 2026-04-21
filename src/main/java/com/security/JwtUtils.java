@@ -21,6 +21,7 @@ public class JwtUtils
 	//  clave secreta segura (mínimo 32 caracteres)
     private static final String SECRET_KEY = "pruebas_clave_secreta_super_segura_que nadie debe saber";
     private static final long TOKEN_EXPIRATION = 2400000; // 40 minutos 
+    private static final long REFRESH_TOKEN_EXPIRATION = 604800000; // 7 días en milisegundos
 	
 
     private Key getSigningKey() {
@@ -42,6 +43,23 @@ public class JwtUtils
                 .setExpiration(new Date(System.currentTimeMillis() + TOKEN_EXPIRATION))
                 .signWith(getSigningKey(), SignatureAlgorithm.HS256)
                 .compact();
+    }
+    
+    
+    
+    /*
+     * Necesitamos un método para generar un token que dure mucho más tiempo 
+     * (por ejemplo, 7 días) y que quizás no contenga tantos claims (roles) 
+     * para que sea más ligero.
+     */
+    
+    public String generateRefreshToken(UserDetails user) {
+    	return Jwts.builder()
+    			   .setSubject(user.getUsername())
+    			   .setIssuedAt(new Date(System.currentTimeMillis()))
+                   .setExpiration(new Date(System.currentTimeMillis() + REFRESH_TOKEN_EXPIRATION))
+                   .signWith(getSigningKey(), SignatureAlgorithm.HS256)
+                   .compact();
     }
 
     public String extractUsername(String token) {

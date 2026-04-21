@@ -47,7 +47,7 @@ public class SecurityConfig {
 			cors( cors -> cors.configurationSource( corsConfig() ) ).
 			headers( headers -> headers.frameOptions( frame -> frame.disable() ) ).
 		    authorizeHttpRequests( auth -> auth
-		    									.requestMatchers("/public/**").permitAll()
+		    									.requestMatchers("/public/**", "/access/**" ).permitAll()
 		    									.requestMatchers("/api/**").authenticated()
 		    									.anyRequest().permitAll()
 		    					 ).
