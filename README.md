@@ -121,15 +121,7 @@ Sistema real como empresa
 
 * Guarda refresh en DB (simulado)
 
-
-
-
-
-
-
-
-
-
+  
 ----
 ## Día 5 — Authorization (roles y permisos)
 
@@ -148,21 +140,13 @@ Control fino de acceso
   * USER → ver datos
   * ADMIN → modificar
 
-### Nivel entrevista:
+### Role vs Authority
+* **Authority (Autoridad): ** 
+* * Es la unidad de permiso más pequeña y específica (el "qué" puedes hacer)
 
-Explica diferencia:
-
-* Role vs Authority
-
-
-
-
-
-
-
-
-
-
+* **Role (Rol):** 
+* * Es un conjunto de autoridades que definen un perfil de usuario (el "quién" eres). 
+ 
 ----
 ## Día 6 — Manejo de errores y seguridad 
 
